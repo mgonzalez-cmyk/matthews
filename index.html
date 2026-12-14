@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WEBSITO — Alta Joyería & Diamantes Certificados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header / Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="brand">
+        <span class="brand-icon">❖</span>
+        <span class="brand-name">WEBSITO</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#catalogo">Colección</a>
+        <a href="#garantia">Certificación GIA</a>
+        <button id="open-cart-btn" class="cart-btn" aria-label="Abrir bolsa de selección">
+          <span>Selección</span>
+          <span id="cart-count" class="badge">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <p class="hero-kicker">ALTA GEMOLOGÍA · EDICIÓN PRIVADA</p>
+      <h1 class="hero-title">Perfección Tallada en Luz Eterna</h1>
+      <p class="hero-subtitle">
+        Descubre nuestra bóveda curada de diamantes naturales certificados por GIA e IGI. Cada piedra es inspeccionada bajo estándares de excelencia absoluta.
+      </p>
+      <a href="#catalogo" class="btn-gold">Explorar Bóveda</a>
+    </div>
+  </section>
+
+  <!-- Filtros y Catálogo -->
+  <main id="catalogo" class="catalog-section container">
+    <div class="section-header">
+      <p class="section-kicker">INVENTARIO EXCLUSIVO</p>
+      <h2 class="section-title">Piedras Disponibles</h2>
+      <div class="divider-gold"></div>
+    </div>
+
+    <!-- Barra de Filtros -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label for="filter-shape">Corte / Forma</label>
+        <select id="filter-shape">
+          <option value="ALL">Todos los cortes</option>
+          <option value="Redondo Brillante">Redondo Brillante</option>
+          <option value="Princesa">Princesa</option>
+          <option value="Esmeralda">Esmeralda</option>
+          <option value="Oval">Oval</option>
+          <option value="Pera">Pera</option>
+          <option value="Cojín">Cojín</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-color">Color</label>
+        <select id="filter-color">
+          <option value="ALL">Todos los colores</option>
+          <option value="D">D (Incoloro Excepcional)</option>
+          <option value="E">E (Incoloro)</option>
+          <option value="F">F (Incoloro)</option>
+          <option value="G">G (Casi Incoloro)</option>
+          <option value="Fancy Yellow">Fancy Intense Yellow</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-sort">Ordenar por</label>
+        <select id="filter-sort">
+          <option value="featured">Destacados</option>
+          <option value="price-asc">Precio: Menor a Mayor</option>
+          <option value="price-desc">Precio: Mayor a Menor</option>
+          <option value="carat-desc">Quilates: Mayor a Menor</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Grid de Diamantes -->
+    <div id="diamonds-grid" class="diamonds-grid"></div>
+  </main>
+
+  <!-- Sección Garantía -->
+  <section id="garantia" class="guarantee-section">
+    <div class="container guarantee-grid">
+      <div class="guarantee-item">
+        <span class="guarantee-num">01</span>
+        <h3>Certificación Internacional</h3>
+        <p>Cada diamante incluye reporte oficial GIA o IGI con inscripción láser microscópica en el filetín.</p>
+      </div>
+      <div class="guarantee-item">
+        <span class="guarantee-num">02</span>
+        <h3>Origen Ético Trazable</h3>
+        <p>100% libres de conflicto bajo el Proceso de Kimberley con trazabilidad completa desde la mina hasta su bóveda.</p>
+      </div>
+      <div class="guarantee-item">
+        <span class="guarantee-num">03</span>
+        <h3>Entrega Asegurada</h3>
+        <p>Transporte blindado con seguro total contra todo riesgo y estuche de presentación en piel y terciopelo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="brand">
+        <span class="brand-icon">❖</span>
+        <span class="brand-name">WEBSITO</span>
+      </div>
+      <p class="footer-copy">© 2026 WEBSITO Haute Joaillerie. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Modal Ficha Técnica del Diamante -->
+  <div id="diamond-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button id="close-modal-btn" class="modal-close" aria-label="Cerrar ficha">&times;</button>
+      <div id="modal-body" class="modal-body">
+        <!-- Renderizado dinámico -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer Selección / Carrito -->
+  <aside id="cart-drawer" class="drawer-backdrop hidden">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>Tu Selección Privada</h3>
+        <button id="close-cart-btn" class="modal-close" aria-label="Cerrar selección">&times;</button>
+      </div>
+      <div id="cart-items" class="drawer-body"></div>
+      <div class="drawer-footer">
+        <div class="cart-total-row">
+          <span>Inversión Total Estimada</span>
+          <strong id="cart-total">$0 USD</strong>
+        </div>
+        <button id="checkout-btn" class="btn-gold full-width">Solicitar Adquisición Privada</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Notificación Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
